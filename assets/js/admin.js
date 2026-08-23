@@ -70,6 +70,12 @@
     table.innerHTML = `<tr><th>ID</th><th>शीर्षक</th><th>कैटेगरी</th><th>तारीख</th><th>Actions</th></tr>` + list.map(a=>`<tr><td>${a.id}</td><td>${NewsUI.sanitize(a.title)}</td><td>${NewsUI.sanitize(a.category)}</td><td>${a.date}</td><td><button class="btn" data-edit="${a.id}">Edit</button> <button class="btn" data-del="${a.id}">Delete</button></td></tr>`).join('');
   }
 
+  function htmlToText(html=''){
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(html), 'text/html');
+    return (doc.body && doc.body.textContent ? doc.body.textContent : '').trim();
+  }
+
   function loadNewsToForm(article){
     document.getElementById('newsId').value = article.id;
     document.getElementById('newsTitle').value = article.title;
@@ -79,7 +85,7 @@
     document.getElementById('newsDate').value = article.date;
     document.getElementById('newsTime').value = article.time;
     document.getElementById('newsTags').value = (article.tags||[]).join(',');
-    document.getElementById('newsContent').value = article.content.replace(/<[^>]+>/g,'').trim();
+    document.getElementById('newsContent').value = htmlToText(article.content);
     document.getElementById('newsFeatured').checked = !!article.featured;
     document.getElementById('newsBreaking').checked = !!article.breaking;
   }

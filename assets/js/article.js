@@ -35,7 +35,7 @@
       <span class="badge">${NewsUI.sanitize(article.category)}</span>
       <h1>${NewsUI.sanitize(article.title)}</h1>
       <p class="summary">${NewsUI.sanitize(article.summary)}</p>
-      <img src="${article.image || 'assets/images/placeholder.svg'}" alt="${NewsUI.sanitize(article.title)}" onerror="this.src='assets/images/placeholder.svg'">
+      <img src="${NewsUI.safeUrl(article.image)}" alt="${NewsUI.sanitize(article.title)}" onerror="this.src='assets/images/placeholder.svg'">
       <div class="meta"><span>लेखक: ${NewsUI.sanitize(article.author)}</span><span>${NewsUI.formatDate(article.date)} | ${NewsUI.sanitize(article.time)}</span><span>देखा गया: ${Number(article.views||0)}</span></div>
       <div class="share" id="shareButtons"></div>
       <div class="article-body">${article.content}</div>

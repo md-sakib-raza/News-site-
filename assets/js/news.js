@@ -16,15 +16,26 @@
   function formatDate(d){
     try{return new Date(d).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});}catch{return d;}
   }
-  function sanitize(text=''){ return String(text).replace(/[<>]/g,''); }
+  function sanitize(text=''){
+    return String(text).replace(/[&<>"']/g, (ch)=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+  }
+  function safeUrl(url=''){
+    const value = String(url || '').trim();
+    if (!value) return 'assets/images/placeholder.svg';
+    if (/["'<>]/.test(value)) return 'assets/images/placeholder.svg';
+    if (/^javascript:/i.test(value)) return 'assets/images/placeholder.svg';
+    return value;
+  }
   function articleUrl(a){ return `article.html?id=${encodeURIComponent(a.id)}`; }
 
   function card(article){
-    return `<article class="card"><img src="${article.image || 'assets/images/placeholder.svg'}" loading="lazy" alt="${sanitize(article.title)}" onerror="this.src='assets/images/placeholder.svg'">
+    return `<article class="card"><img src="${safeUrl(article.image)}" loading="lazy" alt="${sanitize(article.title)}" onerror="this.src='assets/images/placeholder.svg'">
     <div class="card-body"><span class="badge">${sanitize(article.category)}</span><h3><a href="${articleUrl(article)}">${sanitize(article.title)}</a></h3><p>${sanitize(article.summary)}</p><div class="meta"><span>${formatDate(article.date)}</span><span>${sanitize(article.time||'')}</span></div></div></article>`;
   }
   function listItem(article){
-    return `<a class="list-item" href="${articleUrl(article)}"><img src="${article.image || 'assets/images/placeholder.svg'}" alt="${sanitize(article.title)}" loading="lazy" onerror="this.src='assets/images/placeholder.svg'"><div><strong>${sanitize(article.title)}</strong><div class="meta">${formatDate(article.date)}</div></div></a>`;
+    return `<a class="list-item" href="${articleUrl(article)}"><img src="${safeUrl(article.image)}" alt="${sanitize(article.title)}" loading="lazy" onerror="this.src='assets/images/placeholder.svg'"><div><strong>${sanitize(article.title)}</strong><div class="meta">${formatDate(article.date)}</div></div></a>`;
   }
   function showToast(msg){
     const el = $('#toast'); if(!el) return;
@@ -33,5 +44,5 @@
   }
   function getQuery(name){ return new URLSearchParams(location.search).get(name) || ''; }
 
-  window.NewsUI = { $, $$, formatDate, sanitize, articleUrl, card, listItem, showToast, getQuery, categoryMeta };
+  window.NewsUI = { $, $$, formatDate, sanitize, safeUrl, articleUrl, card, listItem, showToast, getQuery, categoryMeta };
 })();

@@ -58,11 +58,11 @@
   function renderHome(){
     const hero = document.getElementById('heroFeatured');
     if(!hero) return;
-    const { card, listItem, articleUrl, sanitize, formatDate } = NewsUI;
+    const { card, listItem, articleUrl, sanitize, formatDate, safeUrl } = NewsUI;
     const articles = [...NewsStorage.getArticles()].sort((a,b)=>new Date(b.date)-new Date(a.date));
     const featured = articles.find(a=>a.featured) || articles[0];
     if(!featured){ hero.innerHTML='<div class="empty">कोई खबर उपलब्ध नहीं है।</div>'; return; }
-    hero.innerHTML = `<img src="${featured.image}" alt="${sanitize(featured.title)}" loading="lazy" onerror="this.src='assets/images/placeholder.svg'"><div class="card-body"><span class="badge">${sanitize(featured.category)}</span><h2><a href="${articleUrl(featured)}">${sanitize(featured.title)}</a></h2><p>${sanitize(featured.summary)}</p><div class="meta"><span>${sanitize(featured.author)}</span><span>${formatDate(featured.date)} ${sanitize(featured.time)}</span></div></div>`;
+    hero.innerHTML = `<img src="${safeUrl(featured.image)}" alt="${sanitize(featured.title)}" loading="lazy" onerror="this.src='assets/images/placeholder.svg'"><div class="card-body"><span class="badge">${sanitize(featured.category)}</span><h2><a href="${articleUrl(featured)}">${sanitize(featured.title)}</a></h2><p>${sanitize(featured.summary)}</p><div class="meta"><span>${sanitize(featured.author)}</span><span>${formatDate(featured.date)} ${sanitize(featured.time)}</span></div></div>`;
 
     const topStories = document.getElementById('topStories');
     topStories.innerHTML = articles.slice(1,7).map(listItem).join('') || '<div class="empty">टॉप स्टोरी उपलब्ध नहीं</div>';
