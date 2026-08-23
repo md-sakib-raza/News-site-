@@ -1,0 +1,14 @@
+
+[data-theme="dark"]{
+  --bg:#0f1115;
+  --surface:#171a20;
+  --text:#eceef3;
+  --muted:#aab0be;
+  --border:#2d3340;
+  --shadow:0 8px 20px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .nav-wrap{background:#000}
+[data-theme="dark"] .breaking-wrap{background:#241116;border-color:#4b1f29}
+[data-theme="dark"] .badge{background:#421925;color:#ffb4c1}
+[data-theme="dark"] .share button,[data-theme="dark"] .share a{background:#1d2129;color:#fff}
+*{transition:background-color .25s ease,color .25s ease,border-color .25s ease}

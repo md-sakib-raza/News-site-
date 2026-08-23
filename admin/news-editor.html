@@ -1,0 +1,25 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News Editor | THE 90I NEWS</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/admin.css"><link rel="stylesheet" href="../assets/css/dark-mode.css"></head>
+<body><div class="admin-shell"><aside class="admin-sidebar"><h2>THE 90I NEWS</h2><p class="notice">यह एडमिन पैनल क्लाइंट-साइड ऑथेंटिकेशन पर आधारित है; यह सर्वर-साइड सुरक्षा के बराबर नहीं है।</p>
+<nav><a href="dashboard.html">डैशबोर्ड</a><a href="news-editor.html">न्यूज़ एडिटर</a><a href="epaper.html">ई-पेपर मैनेजमेंट</a><a href="../index.html">पब्लिक साइट</a><button id="logoutBtn" class="btn">लॉगआउट</button></nav></aside><main class="admin-main"><h1>न्यूज़ एडिटर</h1>
+<section class="form-card section"><form id="newsForm"><input type="hidden" id="newsId"><div class="form-grid">
+<div class="form-group"><label>शीर्षक</label><input id="newsTitle" required></div>
+<div class="form-group"><label>कैटेगरी</label><select id="newsCategory" required></select></div>
+<div class="form-group"><label>सारांश</label><input id="newsSummary" required></div>
+<div class="form-group"><label>लेखक</label><input id="newsAuthor" required></div>
+<div class="form-group"><label>तारीख</label><input id="newsDate" type="date" required></div>
+<div class="form-group"><label>समय</label><input id="newsTime" type="time" required></div>
+<div class="form-group"><label>टैग (कॉमा से)</label><input id="newsTags"></div>
+<div class="form-group"><label>चित्र</label><input id="newsImage" type="file" accept="image/*"></div>
+</div>
+<div class="form-group"><label>पूरा कंटेंट</label><textarea id="newsContent" required></textarea></div>
+<label><input id="newsFeatured" type="checkbox"> Featured</label> <label><input id="newsBreaking" type="checkbox"> Breaking</label>
+<div class="toolbar"><div><button class="btn btn-primary" type="submit">सेव करें</button> <button class="btn" type="button" id="newsPreviewBtn">प्रिव्यू</button> <button class="btn" type="button" id="newsResetBtn">रीसेट</button></div></div>
+</form></section>
+<section class="section form-card"><h2>न्यूज़ लिस्ट</h2><div style="overflow:auto"><table class="table" id="newsTable"></table></div></section>
+<section class="section form-card"><h2>गैलरी मैनेजमेंट</h2><form id="galleryForm" class="form-grid"><input type="hidden" id="galleryId"><div class="form-group"><label>शीर्षक</label><input id="galleryTitle" required></div><div class="form-group"><label>कैटेगरी</label><input id="galleryCategory" required></div><div class="form-group"><label>तारीख</label><input id="galleryDate" type="date" required></div><div class="form-group"><label>तस्वीर</label><input id="galleryImage" type="file" accept="image/*"></div><div><button class="btn btn-primary" type="submit">सेव</button></div></form><table class="table" id="galleryTable"></table></section>
+<section class="section form-card"><h2>वीडियो मैनेजमेंट</h2><form id="videoForm" class="form-grid"><input type="hidden" id="videoId"><div class="form-group"><label>शीर्षक</label><input id="videoTitle" required></div><div class="form-group"><label>कैटेगरी</label><input id="videoCategory" required></div><div class="form-group"><label>YouTube URL</label><input id="videoUrl" required></div><div class="form-group"><label>तारीख</label><input id="videoDate" type="date" required></div><div><button class="btn btn-primary" type="submit">सेव</button></div></form><table class="table" id="videoTable"></table></section>
+<div class="modal" id="previewModal"><div class="modal-content"><button class="btn" id="previewClose">बंद करें</button><div id="previewContent"></div></div></div></main></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/js/storage.js" defer></script><script src="../assets/js/news.js" defer></script><script src="../assets/js/dark-mode.js" defer></script><script src="../assets/js/admin.js" defer></script>
+</body></html>
